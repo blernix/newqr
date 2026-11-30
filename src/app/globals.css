@@ -153,6 +153,16 @@ section {
   opacity: 0.6;
 }
 
+/* Une phrase, pas une catégorie : celle-ci se lit comme une question. */
+.label--phrase {
+  text-transform: none;
+  letter-spacing: 0.005em;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--brun);
+  margin-bottom: 11px;
+}
+
 /* ---------- Les liens ---------- */
 
 .lien,

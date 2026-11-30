@@ -36,7 +36,7 @@ const PROFESSIONNEL = [
 
 const CONTACT = [
   {
-    titre: "Quelque chose à régler ?",
+    titre: "Écrire un email",
     sous: "killian.lecrut@gmail.com",
     href: "mailto:killian.lecrut@gmail.com",
     externe: true,
@@ -258,11 +258,11 @@ export default function Page() {
       </section>
 
       <section>
-        <p className="label">Soutenir le travail</p>
+        <p className="label label--phrase">Quelque chose à régler ?</p>
         <Lien
           item={{
             titre: "PayPal",
-            sous: "Un coup de pouce, sans contrepartie",
+            sous: "Paiement en ligne",
             href: "https://www.paypal.com/paypalme/webcreater",
             externe: true,
             icone: "paypal",
