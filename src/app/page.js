@@ -36,7 +36,7 @@ const PROFESSIONNEL = [
 
 const CONTACT = [
   {
-    titre: "Écrire un email",
+    titre: "Quelque chose à régler ?",
     sous: "killian.lecrut@gmail.com",
     href: "mailto:killian.lecrut@gmail.com",
     externe: true,
