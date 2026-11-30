@@ -1,27 +1,321 @@
 @import "tailwindcss";
 
+/* Page de contact rapide — mêmes matières que le portfolio.
+   Palette Moka : crème, encre, brun. Deux polices : Gloock pour le nom,
+   Bricolage Grotesque pour tout le reste. */
+
 :root {
+  --creme: #fbf5ea;
+  --creme-2: #f6ecdc;
+  --surface: #fffcf6;
+  --encre: #291c0e;
+  --brun: #6e473b;
+  --brun-clair: #f1e4d2;
+  --muet: #8a7361;
+  --filet: rgba(41, 28, 14, 0.13);
+  --filet-fort: rgba(41, 28, 14, 0.3);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
   overflow-x: hidden;
 }
 
 body {
-  background-color: #0A0A0A;
-  color: #FAFAFA;
+  background: var(--creme);
+  color: var(--encre);
+  font-family: var(--font-bricolage), system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+
+/* Le grain du portfolio, à peine perceptible : il empêche le crème de paraître plat. */
+.grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.carte {
+  position: relative;
+  z-index: 1;
   width: 100%;
-  min-height: 100vh;
-  margin: 0;
-  padding: 0;
-  overflow-x: hidden;
-  overflow-y: auto;
-  font-weight: 300;
+  max-width: 460px;
+  margin: 0 auto;
+  padding: clamp(28px, 7vw, 46px) 20px 26px;
 }
 
-/* Swiss Clean - Minimal animations */
-@keyframes fadeIn {
-	0% { opacity: 0; transform: translateY(10px); }
-	100% { opacity: 1; transform: translateY(0); }
+/* ---------- En-tête ---------- */
+
+.entete {
+  text-align: center;
+  margin-bottom: 30px;
 }
 
-.animate-fadeIn {
-  animation: fadeIn 0.4s ease-out;
+.portrait {
+  width: 132px;
+  height: 132px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid var(--filet);
+  background: var(--brun-clair);
+  box-shadow: 0 14px 26px -22px rgba(41, 28, 14, 0.7);
+}
+
+.portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 32%;
+  display: block;
+}
+
+.entete h1 {
+  font-family: var(--font-gloock), Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(1.9rem, 8vw, 2.45rem);
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+  margin: 0 0 6px;
+}
+
+.role {
+  margin: 0 0 14px;
+  font-size: 0.688rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muet);
+}
+
+.baseline {
+  margin: 0 auto;
+  max-width: 32ch;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #4a3a2c;
+}
+
+.btn-vcf {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--filet-fort);
+  background: transparent;
+  color: var(--encre);
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-vcf:hover {
+  background: var(--creme-2);
+  border-color: var(--brun);
+}
+
+/* ---------- Sections ---------- */
+
+section {
+  margin-bottom: 26px;
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 0.625rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muet);
+}
+
+.label::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--brun);
+  opacity: 0.6;
+}
+
+/* ---------- Les liens ---------- */
+
+.lien,
+.adresse {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 12px 14px;
+  margin-bottom: 9px;
+  border: 1px solid var(--filet);
+  border-radius: 15px;
+  background: var(--surface);
+  color: var(--encre);
+  text-decoration: none;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.lien:hover,
+.lien:focus-visible {
+  transform: translateY(-1.5px);
+  border-color: var(--filet-fort);
+  box-shadow: 0 12px 20px -18px rgba(41, 28, 14, 0.8);
+}
+
+.lien-icone {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: var(--brun-clair);
+  color: var(--brun);
+}
+
+.lien-txt {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.lien-titre {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+.lien-sous {
+  font-size: 0.78rem;
+  color: var(--muet);
+  line-height: 1.35;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lien-fleche {
+  flex: none;
+  color: var(--brun);
+  opacity: 0.35;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.lien:hover .lien-fleche {
+  opacity: 1;
+  transform: translateX(2px);
+}
+
+/* Le lien principal : plein, brun, il passe devant les autres. */
+.lien--plein {
+  background: var(--brun);
+  border-color: var(--brun);
+  color: var(--creme);
+  box-shadow: 0 16px 26px -22px rgba(41, 28, 14, 0.95);
+}
+
+.lien--plein .lien-icone {
+  background: rgba(251, 245, 234, 0.16);
+  color: var(--creme);
+}
+
+.lien--plein .lien-sous {
+  color: rgba(251, 245, 234, 0.72);
+}
+
+.lien--plein .lien-fleche {
+  color: var(--creme);
+  opacity: 0.7;
+}
+
+/* ---------- Adresses crypto ---------- */
+
+.adresse-txt {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.adresse code {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: 0.7rem;
+  color: var(--muet);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.copier {
+  flex: none;
+  border: 1px solid var(--filet-fort);
+  background: transparent;
+  color: var(--encre);
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 500;
+  padding: 6px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.copier:hover {
+  background: var(--brun);
+  color: var(--creme);
+  border-color: var(--brun);
+}
+
+/* ---------- Pied ---------- */
+
+.pied {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 30px;
+  padding-top: 16px;
+  border-top: 1px solid var(--filet);
+  font-size: 0.7rem;
+  color: var(--muet);
+}
+
+.pied a {
+  color: var(--muet);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.pied a:hover {
+  color: var(--brun);
+  border-bottom-color: var(--brun);
+}
+
+@media (min-width: 480px) {
+  .carte {
+    padding-top: 52px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
 }

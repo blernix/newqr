@@ -1,24 +1,32 @@
-import { Inter } from "next/font/google";
+import { Gloock, Bricolage_Grotesque } from "next/font/google";
 import "./globals.css";
-import { Toaster } from "react-hot-toast";
 import PersonSchema from "./components/PersonSchema";
 
-const inter = Inter({ subsets: ["latin"], weight: ["300", "400", "500", "600"] });
+const gloock = Gloock({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-gloock",
+  display: "swap",
+});
+
+const bricolage = Bricolage_Grotesque({
+  subsets: ["latin"],
+  variable: "--font-bricolage",
+  display: "swap",
+});
 
 export const metadata = {
   metadataBase: new URL("https://contact.killian-lecrut.com"),
-  title: "Killian Lecrut | Développeur Web Full-Stack - Contact & Liens",
-  description: "Développeur Web Full-Stack spécialisé en React, Next.js et Node.js. Retrouvez tous mes liens professionnels : portfolio, LinkedIn, GitHub et contact.",
+  title: "Killian Lecrut — développeur web indépendant en Guadeloupe",
+  description: "Développeur web indépendant en Guadeloupe. Sites vitrines, boutiques en ligne et prise de rendez-vous pour les artisans, les commerçants et les indépendants.",
   keywords: [
     "Killian Lecrut",
-    "Développeur Web",
-    "Full-Stack",
-    "React",
-    "Next.js",
-    "Node.js",
-    "Portfolio",
-    "Contact",
-    "Agence Web",
+    "Développeur web indépendant",
+    "Guadeloupe",
+    "Site vitrine",
+    "Boutique en ligne",
+    "Prise de rendez-vous",
+    "Freelance",
   ],
   authors: [{ name: "Killian Lecrut" }],
   robots: {
@@ -33,8 +41,8 @@ export const metadata = {
     },
   },
   openGraph: {
-    title: "Killian Lecrut | Développeur Web Full-Stack",
-    description: "Développeur Web Full-Stack spécialisé en React, Next.js et Node.js. Découvrez mes projets et contactez-moi.",
+    title: "Killian Lecrut — développeur web indépendant",
+    description: "Sites vitrines, boutiques en ligne et prise de rendez-vous. Mes liens, mon contact.",
     url: 'https://contact.killian-lecrut.com',
     siteName: 'Killian Lecrut - Contact & Liens',
     images: [
@@ -42,7 +50,7 @@ export const metadata = {
         url: '/logoK.png',
         width: 1200,
         height: 630,
-        alt: "Killian Lecrut - Développeur Web Full-Stack",
+        alt: "Killian Lecrut, développeur web indépendant",
       },
     ],
     locale: 'fr_FR',
@@ -50,8 +58,8 @@ export const metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Killian Lecrut | Développeur Web Full-Stack',
-    description: 'Développeur Web Full-Stack spécialisé en React, Next.js et Node.js. Portfolio, LinkedIn, GitHub et contact.',
+    title: 'Killian Lecrut — développeur web indépendant',
+    description: 'Sites vitrines, boutiques en ligne et prise de rendez-vous.',
     images: ['/logoK.png'],
   },
   icons: {
@@ -72,8 +80,7 @@ export default function RootLayout({ children }) {
       <head>
         <PersonSchema />
       </head>
-      <body className={inter.className}>
-        <Toaster position="top-center" />
+      <body className={`${gloock.variable} ${bricolage.variable}`}>
         {children}
       </body>
     </html>
